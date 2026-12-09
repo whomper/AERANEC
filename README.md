@@ -36,10 +36,10 @@ Download `aeranec-x.y.zip` from **[Releases](https://github.com/whomper/AERANEC/
 3. Run `nettest.ttp` and type `WEB` when the desktop asks for parameters. If it reports a duplex mismatch,
    `readme.txt` says how NECDUPLX fixes it.
 
-**Which Receive Window** (STinG's setting): 5840 with a 16 KB card, and on a TT or Falcon; 4380 on an ST or
-STE with an 8 KB card. An 8 KB card on a busy home network or a half-duplex switch port: 2920. Where NETTEST shows missed frames or overruns on a run's line, take one step down (4380, then
-2920).
-`aeranec.txt` has the table.
+**Which Receive Window** (STinG's setting): NETTEST.LOG says how much your card holds ("the card's receive ring").
+A 16 KB card (9 full frames): 5840. An 8 KB card (4 full frames): 4380 on a TT or Falcon, where 5840 loses frames
+whenever other network traffic comes with them; 4380 or 2920 on an ST or STE. Where a NETTEST run's line shows
+missed frames or overruns, take one step down.
 
 **Needs:** an EtherNEC or a NetUSBee on the cartridge port, and STinG 1.26.
 
