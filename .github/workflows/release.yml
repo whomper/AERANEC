@@ -1,0 +1,46 @@
+name: Release
+
+# Builds aeranec-x.y.zip (aeranec.stx, necduplx.ttp, nettest.ttp, readme.txt,
+# aeranec.txt) from main and publishes it as release vX.Y, from VERSION, which
+# must match the driver's own version in common/net/enec/aeranec.S (make check).
+# Only formal releases leave the build machine; a number is never reused.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "What is new (Markdown): the release's notes"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which release
+        run: |
+          V=$(cat VERSION)
+          if [ "$GITHUB_REF_NAME" != main ]; then echo "::error::run it on main"; exit 1; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then
+            echo "::error::v$V is out already: raise VERSION with the driver's version first"; exit 1
+          fi
+          echo "V=$V" >> "$GITHUB_ENV"
+      - name: Tools
+        timeout-minutes: 10
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::ForceIPv4=true update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::ForceIPv4=true install -y gcc-m68k-linux-gnu zip
+      - name: Build
+        run: |
+          make dist
+          grep -q "NETTEST 8" binary/nettest.ttp
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          gh release create "v$V" "dist/aeranec-$V.zip" --title "AERANEC $V" --notes "$NOTES" --target "$GITHUB_SHA"
