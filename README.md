@@ -37,7 +37,9 @@ Download `aeranec-x.y.zip` from **[Releases](https://github.com/whomper/AERANEC/
    `readme.txt` says how NECDUPLX fixes it.
 
 **Which Receive Window** (STinG's setting): 5840 with a 16 KB card, and on a TT or Falcon; 4380 on an ST or
-STE with an 8 KB card. Where NETTEST shows missed frames, take one step down (4380, then 2920).
+STE with an 8 KB card. An 8 KB card on a half-duplex switch port: 2920 until driver 01.08 is shown to cure its
+lost frames there. Where NETTEST shows missed frames or overruns on a run's line, take one step down (4380, then
+2920).
 `aeranec.txt` has the table.
 
 **Needs:** an EtherNEC or a NetUSBee on the cartridge port, and STinG 1.26.

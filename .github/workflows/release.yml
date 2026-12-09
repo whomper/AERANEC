@@ -37,7 +37,7 @@ jobs:
       - name: Build
         run: |
           make dist
-          grep -q "NETTEST 8" binary/nettest.ttp
+          grep -q "NETTEST 9" binary/nettest.ttp
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
